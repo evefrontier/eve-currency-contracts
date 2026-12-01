@@ -1,0 +1,15 @@
+# Build and run the release image locally as a deploy vehicle.
+# Reads credentials/target from ../.env (SUI_NETWORK, DEPLOYER_PRIVATE_KEY).
+#
+#   docker compose -f docker/compose.yml run --rm deploy            # publish
+#   docker compose -f docker/compose.yml run --rm deploy upgrade    # upgrade
+services:
+  deploy:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+      target: release-stage
+    image: eve-currency-contracts:latest
+    volumes:
+      - ../.env:/app/.env:ro
+      - ../deployments:/app/deployments

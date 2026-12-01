@@ -1,0 +1,38 @@
+{
+  "name": "eve-currency-contracts",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "EVE token contracts for EVE Frontier",
+  "packageManager": "pnpm@12.10.1",
+  "scripts": {
+    "prepare": "husky",
+    "build": "find contracts -mindepth 2 -maxdepth 2 -name Move.toml -exec dirname {} \\; | xargs -P 4 -I {} sui move build --build-env testnet --path {}",
+    "lint": "find contracts -mindepth 2 -maxdepth 2 -name Move.toml -exec dirname {} \\; | xargs -P 4 -I {} sui move build --build-env testnet --lint --path {}",
+    "test": "find contracts -mindepth 2 -maxdepth 2 -name Move.toml -exec dirname {} \\; | xargs -P 4 -I {} sui move test --build-env testnet --path {}",
+    "fmt": "prettier --plugin=@mysten/prettier-plugin-move --write \"**/**/*.move\"",
+    "fmt:check": "prettier --plugin=@mysten/prettier-plugin-move --check \"**/**/*.move\" ",
+    "lint:ts": "biome check --write",
+    "lint:ts:check": "biome check",
+    "typecheck": "tsc -p ts-scripts",
+    "clean": "rm -rf contracts/**/Published.toml deployments/*"
+  },
+  "lint-staged": {
+    "*.ts": "biome check --write --no-errors-on-unmatched",
+    "*.move": "prettier --plugin=@mysten/prettier-plugin-move --write"
+  },
+  "dependencies": {
+    "@iarna/toml": "^2.2.5",
+    "@mysten/prettier-plugin-move": "^0.3.3",
+    "prettier": "^3.7.4"
+  },
+  "author": "EVE Frontier",
+  "license": "MIT",
+  "devDependencies": {
+    "@biomejs/biome": "2.6.9",
+    "@types/node": "^24.10.4",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.6.2",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.3"
+  }
+}
