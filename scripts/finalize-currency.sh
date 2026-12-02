@@ -39,16 +39,21 @@ ensure_client_env "$ENV" "$(get_rpc "$ENV")"
 
 OUT="deployments/$ENV/$PKG.finalize.json"
 tmp=$(mktemp)
+tmp_err=$(mktemp)
 sui client ptb \
     --move-call 0x2::coin_registry::finalize_registration "<$COIN_TYPE>" \
         "@$COIN_REGISTRY_ID" "@$CURRENCY_ID" \
-    --json > "$tmp" 2>&1 || true
+    --json > "$tmp" 2> "$tmp_err" || true
 if [[ "$(head -c1 "$tmp")" != "{" ]]; then
     echo "ERROR: finalize_registration failed:" >&2
-    cat "$tmp" >&2
-    rm -f -- "$tmp"
+    cat "$tmp" "$tmp_err" >&2
+    rm -f -- "$tmp" "$tmp_err"
     exit 1
 fi
+if [[ -s "$tmp_err" ]]; then
+    cat "$tmp_err" >&2
+fi
+rm -f -- "$tmp_err"
 mv "$tmp" "$OUT"
 
 # A shared Currency<EVE> in the changes is the proof the registration succeeded.
