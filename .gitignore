@@ -1,0 +1,39 @@
+# Move build artifacts
+**/**/build
+**/**/target
+**/traces/*
+**/**/.trace
+**/**/.coverage*
+
+# Node.js dependencies
+node_modules/
+
+# OS generated files
+.DS_Store
+
+# IDE / Editor files
+.vscode/
+.idea/
+*.log
+
+# Deployment debug files (raw publish JSON, logs). Commit only the per-env
+# currency.json manifest for published envs; localnet stays ephemeral.
+deployments/**
+!deployments/*/
+!deployments/*/currency.json
+deployments/localnet/currency.json
+.env
+
+# contracts
+contracts/**/Pub.*.toml
+# ephemeral publish files (shared pubfile lives under deployments/)
+Pub.*.toml
+
+dist/
+.replay/
+
+# pnpm-store when pnpm install executed in containers
+.pnpm-store
+
+.secrets
+.vars

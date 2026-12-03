@@ -1,0 +1,54 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# lib.sh lives at /app/scripts/lib.sh (full repo COPY'd to /app). It runs
+# `cd $REPO_ROOT` via setup(), so we don't cd here.
+source /app/scripts/lib.sh
+setup   # cd /app + load .env if present
+
+# SUI_NETWORK is the deployment env (localnet|dev|test|uat|live).
+ENV=$(get_env "${SUI_NETWORK:-localnet}")
+RPC_URL="${SUI_RPC_URL:-$(get_rpc "$ENV")}"
+MODE="${1:-publish}"
+
+echo "======================================"
+echo "  Environment : $ENV ($(get_network "$ENV"))"
+echo "  RPC URL     : $RPC_URL"
+echo "  Mode        : $MODE"
+echo "======================================"
+
+# ── Sui client config + active env (env-neutral helpers from lib.sh) ──────────
+sui_init_config "$ENV" "$RPC_URL"
+ensure_client_env "$ENV" "$RPC_URL"
+echo "Active environment: $(sui client active-env)"
+
+# ── Import deployer key (idempotent; echoes 0x address) ───────────────────────
+if [ -z "${DEPLOYER_PRIVATE_KEY:-}" ]; then
+    echo "Error: DEPLOYER_PRIVATE_KEY is not set (via .env or env var)"
+    exit 1
+fi
+
+DEPLOYER_ADDRESS=$(import_key "$DEPLOYER_PRIVATE_KEY")
+if [ -z "$DEPLOYER_ADDRESS" ]; then
+    echo "Error: Could not determine deployer address from DEPLOYER_PRIVATE_KEY"
+    exit 1
+fi
+
+echo "Setting active address: $DEPLOYER_ADDRESS"
+sui client switch --address "$DEPLOYER_ADDRESS"
+echo ""
+
+# ── Deploy currency ──────────────────────────────────────────────────────────
+# Publishes (or upgrades) the currency package, finalizes the Currency in the
+# CoinRegistry and writes the deployment manifest. MVR is handled by the
+# Deploy workflow (scripts/ci-deploy.sh), not here.
+echo "======================================"
+echo "  Deploying currency contracts to $ENV ..."
+echo "======================================"
+./scripts/deploy.sh "$ENV" "$MODE"
+
+echo ""
+echo "======================================"
+echo "  Deployment complete."
+echo "  Manifest: $(manifest_path "$ENV")"
+echo "======================================"

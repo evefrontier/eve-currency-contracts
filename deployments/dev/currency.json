@@ -1,0 +1,25 @@
+{
+  "chainId": "4c78adac",
+  "packages": {
+    "currency": {
+      "originalId": "0xf1a80370c3a125ab9cb4d97b70f560d36ed0171b8f05baccd7ce30216b8e4416",
+      "publishedAt": "0xf1a80370c3a125ab9cb4d97b70f560d36ed0171b8f05baccd7ce30216b8e4416",
+      "upgradeCap": "0xce3810670b1712b0849a17da869945bd3a6f991544eab626ad929c8c8d4c67b6",
+      "version": 1
+    }
+  },
+  "sharedObjects": {
+    "eveCurrency": {
+      "id": "0x2a7e185223842c8a302c4443604cd0698cf4017269ab1043ccdba97dc1eeb848",
+      "initialSharedVersion": "78396487",
+      "type": "0x2::coin_registry::Currency<0xf1a80370c3a125ab9cb4d97b70f560d36ed0171b8f05baccd7ce30216b8e4416::EVE::EVE>"
+    }
+  },
+  "mvr": {
+    "currency": {
+      "name": "@evefrontier/currency-dev",
+      "packageInfo": "0x961eed2270f23b450cabb19c7997c84ee31fb69fe1680dbcb911f2735a56fb2b",
+      "appCap": "0x9ee31fe49ae9bf615220177e440d6e61c928941b3c0f8a22c76bf270b5d29e5b"
+    }
+  }
+}
